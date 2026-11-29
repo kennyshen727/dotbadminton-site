@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="DotBadminton: someone off court keeps score on a phone and the courtside scoreboard follows; when nobody is free, an Apple Watch or Garmin watch adds the point. It even shows who serves and which service court they stand in.">
+  <title>DotBadminton — badminton scoreboard</title>
+  <link rel="alternate" hreflang="zh-Hant" href="../index.html">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="stylesheet" href="../site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="13 4 16 7 13 10"/><path d="M3 7h13"/><polyline points="11 14 8 17 11 20"/><path d="M21 17H8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h7a6 6 0 0 1 0 12H8"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3"/><path d="M14 20h7"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M9 3h6l-.6 3.2"/><path d="M9 21h6l-.6-3.2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="7.6" cy="7.6" r="1.2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></symbol>
+</svg>
+
+<a class="skip-link btn btn-primary btn-sm" href="#main">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="brand" href="#top">
+    <img src="../images/icon.png" alt="" width="32" height="32">
+    <span>DotBadminton</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#video">See it in use</a></li>
+    <li><a href="#serve">Serve indicator</a></li>
+    <li><a href="#board">Courtside scoreboard</a></li>
+    <li><a href="#watch">Watch scoring</a></li>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>
+  </ul>
+  <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6772691692">Free download</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+    <span class="sr-only">Open menu</span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+  </button>
+</nav>
+
+<div class="menu-panel" id="menu-panel" hidden>
+  <a class="menu-link" href="#video" style="--i:0">See it in use</a>
+  <a class="menu-link" href="#serve" style="--i:1">Serve indicator</a>
+  <a class="menu-link" href="#board" style="--i:2">Courtside scoreboard</a>
+  <a class="menu-link" href="#watch" style="--i:3">Watch scoring</a>
+  <a class="menu-link" href="#rules" style="--i:4">Rules</a>
+  <a class="menu-link" href="support.html" style="--i:5">Support &amp; FAQ</a>
+  <a class="menu-link" href="../index.html" style="--i:6" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+  <a class="btn btn-primary" href="https://apps.apple.com/app/id6772691692" style="--i:7">
+    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+    Download on the App Store
+  </a>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">
+          <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+          A badminton scoreboard for iPhone, iPad and your watch
+        </p>
+        <h1 class="hero-title">Whoever is free keeps score — everyone sees the same number</h1>
+        <p class="hero-sub">Someone off court uses a phone, someone on court wears a watch, and the courtside scoreboard follows along. It even shows who serves and which service court they stand in.</p>
+        <div class="hero-actions">
+          <div class="dl-option">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6772691692">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Download on the App Store
+            </a>
+            <div class="qr-block">
+              <div class="qr">
+                <img src="../images/appstore-qr.svg" alt="QR code for the App Store page" width="112" height="112">
+              </div>
+              <p>Scan with your iPhone camera to <span class="nowrap">install the iOS app</span></p>
+            </div>
+          </div>
+          <div class="dl-option">
+            <a class="btn btn-secondary" href="https://apps.garmin.com/en-US/apps/15e935f8-0713-4999-ad07-809568c2617f" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>
+              Garmin Connect IQ Store
+            </a>
+            <div class="qr-block">
+              <div class="qr">
+                <img src="../images/garmin-qr.svg" alt="QR code for the Connect IQ Store page" width="112" height="112">
+              </div>
+              <p>Scan with your phone camera to <span class="nowrap">install the Garmin app</span></p>
+            </div>
+          </div>
+          <a class="btn btn-secondary" href="#video">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            Watch the demo
+          </a>
+        </div>
+        <ul class="proof">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free to download</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Scoring is never limited</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No shared Wi-Fi needed</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="shot-stage">
+          <div class="shot is-phone">
+            <img src="../images/scoring.jpg" alt="The scoring screen, with a red dot beside the server's name" width="1206" height="2622">
+          </div>
+          <p class="shot-chip is-a">
+            <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
+            A red dot marks the server
+          </p>
+          <p class="shot-chip is-b">
+            <svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>
+            Positions swap automatically
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section is-band" id="video">
+    <div class="container">
+      <div class="section-head is-center reveal">
+        <p class="kicker">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          See it in use
+        </p>
+        <h2 class="section-title">71 seconds to get the idea</h2>
+        <p class="section-lead">Press it on the watch, tap it on the phone courtside — the scoreboard stays in sync either way.</p>
+      </div>
+      <figure class="promo-figure reveal">
+        <video controls controlslist="nodownload" playsinline preload="none" poster="../images/promo-poster.jpg"
+               oncontextmenu="return false;"
+               aria-label="DotBadminton in use: scoring from the watch, scoring from a phone courtside, and the courtside scoreboard showing the score and the serve">
+          <source src="../videos/dotbadminton-promo.mp4" type="video/mp4">
+          Your browser can't play this video.
+        </video>
+        <figcaption>
+          71 seconds to get the idea: press it on the watch, tap it on the phone courtside — the scoreboard stays in sync either way.
+          <span class="credit">Music: <a href="https://onsound.eu/" target="_blank" rel="noopener">Sport Racing Car | DRIVE by Alex-Productions</a> · Music promoted by <a href="https://www.chosic.com/free-music/all/" target="_blank" rel="noopener">chosic.com</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+          Why DotBadminton
+        </p>
+        <h2 class="section-title">Nobody wants to babysit the score while they play</h2>
+        <p class="section-lead">Whoever is free taps it, and the phone, the watch and the courtside scoreboard all show the same score.</p>
+      </div>
+
+      <div class="benefits">
+
+        <article class="benefit reveal" id="serve">
+          <div class="benefit-copy">
+            <h3 class="benefit-title">New players stop standing in the wrong place</h3>
+            <p>"Whose serve is it, and from which side?" A red dot marks whoever serves and whether they stand in the left or right service court. In doubles, the two players swap automatically when the serving side scores — just stand the way the screen shows.</p>
+          </div>
+          <div class="benefit-visual">
+            <div class="shot is-phone">
+              <a class="zoom" href="../images/scoring.jpg" target="_blank" rel="noopener">
+                <img src="../images/scoring.jpg" alt="The scoring screen, with a red dot beside the server's name" loading="lazy" width="1206" height="2622">
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="benefit is-flip reveal" id="board">
+          <div class="benefit-copy">
+            <h3 class="benefit-title">One person scores, the whole court sees it</h3>
+            <p>A player sitting out or waiting for the next game keeps score on a phone. Add a second iPhone or iPad as a courtside scoreboard — scan the QR code on the phone to pair, then stand it beside the court to show the score, the game number and the serving side live. The two devices don't need to be on the same Wi-Fi network.</p>
+          </div>
+          <div class="benefit-visual">
+            <div class="shot is-tablet">
+              <a class="zoom" href="../images/board.jpg" target="_blank" rel="noopener">
+                <img src="../images/board.jpg" alt="An iPad used as a courtside scoreboard showing the score" loading="lazy" width="1200" height="1600">
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="benefit reveal" id="watch">
+          <div class="benefit-copy">
+            <h3 class="benefit-title">Nobody free? Score it from the court</h3>
+            <p>When all four of you are on court and there's nobody to help, whoever wears the watch adds the point. A Garmin watch uses its physical buttons — DOWN for your side, UP for theirs, no need to look at the screen or unlock anything. Apple Watch scores by touch. Whether the point was tapped on the phone or pressed on the watch, the phone and the courtside scoreboard both update.</p>
+            <p>The Garmin app is a free download from the Connect IQ Store.</p>
+            <div class="dl-option">
+              <a class="btn btn-secondary" href="https://apps.garmin.com/en-US/apps/15e935f8-0713-4999-ad07-809568c2617f" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>
+                Garmin Connect IQ Store
+              </a>
+              <div class="qr-block">
+                <div class="qr">
+                  <img src="../images/garmin-qr.svg" alt="QR code for the Connect IQ Store page" loading="lazy" width="112" height="112">
+                </div>
+                <p>Scan with your phone camera to <span class="nowrap">install the Garmin app</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="benefit-visual">
+            <div class="shot is-watch">
+              <a class="zoom" href="../images/watch.jpg" target="_blank" rel="noopener">
+                <img src="../images/watch.jpg" alt="The scoring screen on a watch" loading="lazy" width="698" height="832">
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="benefit is-flip reveal" id="rules">
+          <div class="benefit-copy">
+            <h3 class="benefit-title">The rules look after themselves</h3>
+            <p>Pick 21, 15 or 11 points and a single game or best of 3 before you start, and then forget about it. Service changes, changing ends, the game number, game point and deuce are all handled for you, and a wrong tap can be undone at any time.</p>
+          </div>
+          <div class="benefit-visual">
+            <div class="shot is-phone">
+              <a class="zoom" href="../images/setup.jpg" target="_blank" rel="noopener">
+                <img src="../images/setup.jpg" alt="The match setup screen" loading="lazy" width="1206" height="2622">
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-band">
+    <div class="container">
+      <div class="section-head is-center reveal">
+        <h2 class="section-title">At a glance</h2>
+      </div>
+      <div class="features">
+        <div class="feature reveal">
+          <div class="feature-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg>
+          </div>
+          <h3>Serves and ends, handled</h3>
+          <p>The game number, game point and deuce are all worked out by the app, so nobody does rules maths on court.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>
+          </div>
+          <h3>A wrong tap is undoable</h3>
+          <p>One tap too many, or a tap on the wrong side — step back whenever you need to.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+          </div>
+          <h3>Pair by scanning a QR code</h3>
+          <p>The scoring phone shows a QR code and the scoreboard scans it. No shared Wi-Fi network needed.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>
+          </div>
+          <h3>Free to download</h3>
+          <p>Scoring is never limited — open the app and start a match.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tagline">
+    <div class="container">
+      <p class="tagline-text" id="tagline">Whoever is free keeps score: someone off court uses a phone, someone on court wears a watch, and the courtside scoreboard follows along.</p>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-card reveal">
+        <img class="cta-icon" src="../images/icon.png" alt="The DotBadminton app icon" width="96" height="96">
+        <h2 class="section-title">Let the score keep up with you next game</h2>
+        <p class="section-lead">Free to download, with scoring never limited.</p>
+        <div class="cta-actions">
+          <div class="dl-option">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6772691692">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Download on the App Store
+            </a>
+            <div class="qr-block">
+              <div class="qr">
+                <img src="../images/appstore-qr.svg" alt="QR code for the App Store page" width="112" height="112">
+              </div>
+              <p>Scan with your iPhone camera to <span class="nowrap">install the iOS app</span></p>
+            </div>
+          </div>
+          <div class="dl-option">
+            <a class="btn btn-secondary" href="https://apps.garmin.com/en-US/apps/15e935f8-0713-4999-ad07-809568c2617f" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>
+              Garmin Connect IQ Store
+            </a>
+            <div class="qr-block">
+              <div class="qr">
+                <img src="../images/garmin-qr.svg" alt="QR code for the Connect IQ Store page" loading="lazy" width="112" height="112">
+              </div>
+              <p>Scan with your phone camera to <span class="nowrap">install the Garmin app</span></p>
+            </div>
+          </div>
+        </div>
+        <ul class="proof">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>iPhone, iPad</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-watch"/></svg>Apple Watch, Garmin</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-tight">
+    <div class="container">
+      <div class="links reveal">
+        <a href="support.html">
+          <span>Support &amp; FAQ</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+        <a href="privacy.html">
+          <span>Privacy policy</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+        <a href="mailto:dotbadminton.app@gmail.com">
+          <span>Contact us</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand">
+        <img src="../images/icon.png" alt="" width="32" height="32">
+        <span>DotBadminton</span>
+      </span>
+      <p>Whoever is free keeps score — everyone sees the same number.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="support.html">Support &amp; FAQ</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a></li>
+      <li><a href="mailto:dotbadminton.app@gmail.com">dotbadminton.app@gmail.com</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 DotBadminton</p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+
+</body>
+</html>
