@@ -541,6 +541,16 @@ main:focus {
   justify-content: center;
   gap: 24px;
 }
+/* 兩個下載選項（App Store / Connect IQ）綁成一組，讓兩張 QR 一定左右並排，
+   不會被後面的「看 demo」按鈕擠到不同列去。空間真的不夠時兩個一起換行。 */
+.dl-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  /* 比 .hero-actions 的 24px 窄：兩個下載選項是一組，視覺上該靠近一點，
+     也剛好讓英文版較長的按鈕擠得進同一列（實測 267+16+248 = 531 ≤ 536）。 */
+  gap: 16px;
+}
 .dl-option {
   display: flex;
   flex-direction: column;
